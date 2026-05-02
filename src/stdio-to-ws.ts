@@ -86,7 +86,7 @@ function handleWebSocketConnection(
         const message = data.toString();
         const content = message.replace(/^Content-Length: \d+\r?\n\r?\n/, "");
         prettyPrintMessage("[Client → Server]", content);
-        client.child.stdin?.write(content);
+        client.child.stdin?.write(content + "\n");
       } catch (error) {
         logError("Failed to write to child stdin:", error);
       }
@@ -132,7 +132,7 @@ function handleWebSocketConnection(
       const message = data.toString();
       const content = message.replace(/^Content-Length: \d+\r?\n\r?\n/, "");
       prettyPrintMessage("[Client → Server]", content);
-      child.stdin?.write(content);
+      child.stdin?.write(content + "\n");
     } catch (error) {
       logError("Failed to write to child stdin:", error);
     }
